@@ -1,0 +1,10 @@
+artifact_location: file:///Users/pudurlakshmivenkateswarlu/codes/MLOPS/iris_mlops_project/experiments/mlruns/689447746292143931/models/m-bb568da0bb6944e88a88af6889d45e3a/artifacts
+creation_timestamp: 1769010775082
+experiment_id: '689447746292143931'
+last_updated_timestamp: 1769010777840
+model_id: m-bb568da0bb6944e88a88af6889d45e3a
+model_type: null
+name: model_random_forest
+source_run_id: 6a606225ea624e81a90d31804724bb8e
+status: 2
+status_message: null

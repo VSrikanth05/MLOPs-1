@@ -1,0 +1,80 @@
+2026-01-21 20:27:24 | INFO     | logger:setup_logger:45 - Logger initialized. Log file: logs/pipeline_20260121_202724.log
+2026-01-21 20:27:24 | INFO     | pipeline:setup_logger:61 - Pipeline logger initialized
+2026-01-21 20:27:24 | INFO     | pipeline:run:399 - ************************************************************
+2026-01-21 20:27:24 | INFO     | pipeline:run:400 - STARTING ML PIPELINE
+2026-01-21 20:27:24 | INFO     | pipeline:run:401 - Run ID: 20260121_202724
+2026-01-21 20:27:24 | INFO     | pipeline:run:402 - ************************************************************
+2026-01-21 20:27:24 | INFO     | pipeline:load_data:70 - ============================================================
+2026-01-21 20:27:24 | INFO     | pipeline:load_data:71 - STEP 1: DATA LOADING
+2026-01-21 20:27:24 | INFO     | pipeline:load_data:72 - ============================================================
+2026-01-21 20:27:24 | INFO     | data_loader:load_from_sklearn:37 - Loading Iris dataset from sklearn...
+2026-01-21 20:27:24 | INFO     | data_loader:load_from_sklearn:56 - Loaded 150 samples with 5 columns
+2026-01-21 20:27:24 | WARNING  | data_loader:validate_data:171 - Data validation issues: ['Found 1 duplicate rows']
+2026-01-21 20:27:24 | WARNING  | pipeline:load_data:80 - Data validation issues: ['Found 1 duplicate rows']
+2026-01-21 20:27:24 | INFO     | data_loader:save_raw_data:110 - Raw data saved to data/raw/iris.csv
+2026-01-21 20:27:24 | INFO     | pipeline:preprocess_data:104 - ============================================================
+2026-01-21 20:27:24 | INFO     | pipeline:preprocess_data:105 - STEP 2: DATA PREPROCESSING
+2026-01-21 20:27:24 | INFO     | pipeline:preprocess_data:106 - ============================================================
+2026-01-21 20:27:24 | INFO     | preprocessor:clean_data:55 - Cleaning data...
+2026-01-21 20:27:24 | INFO     | preprocessor:clean_data:63 - Removed 1 duplicate rows
+2026-01-21 20:27:24 | INFO     | preprocessor:clean_data:81 - Data cleaned. Shape: (149, 5)
+2026-01-21 20:27:24 | INFO     | preprocessor:encode_target:94 - Encoding target column: species
+2026-01-21 20:27:24 | INFO     | preprocessor:encode_target:106 - Target encoding mapping: {0: 'setosa', 1: 'versicolor', 2: 'virginica'}
+2026-01-21 20:27:24 | INFO     | preprocessor:split_data:136 - Splitting data with test_size=0.2, val_size=0.1
+2026-01-21 20:27:24 | INFO     | preprocessor:split_data:165 - Split sizes - Train: 104, Val: 15, Test: 30
+2026-01-21 20:27:24 | INFO     | preprocessor:save_artifacts:215 - Preprocessing artifacts saved to data/processed/artifacts
+2026-01-21 20:27:24 | INFO     | pipeline:engineer_features:139 - ============================================================
+2026-01-21 20:27:24 | INFO     | pipeline:engineer_features:140 - STEP 3: FEATURE ENGINEERING
+2026-01-21 20:27:24 | INFO     | pipeline:engineer_features:141 - ============================================================
+2026-01-21 20:27:24 | INFO     | feature_engineer:fit:77 - Fitting feature engineering pipeline...
+2026-01-21 20:27:24 | INFO     | feature_engineer:fit:82 - Applying standard scaling...
+2026-01-21 20:27:24 | INFO     | feature_engineer:fit:88 - Creating polynomial features (degree=2)...
+2026-01-21 20:27:24 | INFO     | feature_engineer:fit:98 - Created 14 features
+2026-01-21 20:27:24 | INFO     | feature_engineer:fit:103 - Selecting top 10 features...
+2026-01-21 20:27:24 | INFO     | feature_engineer:fit:113 - Selected features: ['sepal_length_cm', 'sepal_width_cm', 'petal_length_cm', 'petal_width_cm', 'sepal_length_cm petal_length_cm', 'sepal_length_cm petal_width_cm', 'sepal_width_cm petal_width_cm', 'petal_length_cm^2', 'petal_length_cm petal_width_cm', 'petal_width_cm^2']
+2026-01-21 20:27:24 | INFO     | feature_engineer:fit:120 - Feature engineering fit complete. Final feature count: 10
+2026-01-21 20:27:24 | INFO     | feature_engineer:save_artifacts:230 - Feature engineering artifacts saved to data/features/artifacts
+2026-01-21 20:27:24 | INFO     | pipeline:train_model:189 - ============================================================
+2026-01-21 20:27:24 | INFO     | pipeline:train_model:190 - STEP 4: MODEL TRAINING
+2026-01-21 20:27:24 | INFO     | pipeline:train_model:191 - ============================================================
+2026-01-21 20:27:24 | INFO     | trainer:_create_model:63 - Created random_forest model with params: {'n_estimators': 100, 'max_depth': 10, 'min_samples_split': 2, 'min_samples_leaf': 1, 'random_state': 42, 'n_jobs': -1}
+2026-01-21 20:27:24 | INFO     | trainer:train:86 - Training random_forest on 104 samples...
+2026-01-21 20:27:24 | INFO     | trainer:train:90 - Running 5-fold cross-validation...
+2026-01-21 20:27:25 | INFO     | trainer:train:96 - CV Scores: [1.0, 0.9523809523809523, 0.9047619047619048, 1.0, 0.95]
+2026-01-21 20:27:25 | INFO     | trainer:train:97 - CV Mean: 0.9614 (+/- 0.0715)
+2026-01-21 20:27:25 | INFO     | trainer:train:104 - Training accuracy: 1.0000
+2026-01-21 20:27:25 | INFO     | trainer:train:110 - Validation accuracy: 0.8667
+2026-01-21 20:27:25 | INFO     | trainer:save_model:263 - Model saved to models/trained/model_20260121_202724.joblib
+2026-01-21 20:27:25 | INFO     | pipeline:evaluate_model:244 - ============================================================
+2026-01-21 20:27:25 | INFO     | pipeline:evaluate_model:245 - STEP 5: MODEL EVALUATION
+2026-01-21 20:27:25 | INFO     | pipeline:evaluate_model:246 - ============================================================
+2026-01-21 20:27:25 | INFO     | evaluator:evaluate:75 - Evaluating model performance...
+2026-01-21 20:27:25 | INFO     | evaluator:evaluate:82 - Accuracy: 0.9333
+2026-01-21 20:27:25 | INFO     | evaluator:evaluate:87 - Precision: 0.9333
+2026-01-21 20:27:25 | INFO     | evaluator:evaluate:92 - Recall: 0.9333
+2026-01-21 20:27:25 | INFO     | evaluator:evaluate:97 - F1 Score: 0.9333
+2026-01-21 20:27:25 | INFO     | evaluator:evaluate:130 - ROC AUC: 0.9900
+2026-01-21 20:27:26 | INFO     | evaluator:plot_confusion_matrix:174 - Confusion matrix plot saved to experiments/plots/20260121_202724/confusion_matrix.png
+2026-01-21 20:27:26 | INFO     | evaluator:plot_feature_importance:220 - Feature importance plot saved to experiments/plots/20260121_202724/feature_importance.png
+2026-01-21 20:27:26 | INFO     | evaluator:plot_metrics_comparison:270 - Metrics comparison plot saved to experiments/plots/20260121_202724/metrics_comparison.png
+2026-01-21 20:27:26 | INFO     | evaluator:generate_report:307 - Evaluation report saved to experiments/plots/20260121_202724/evaluation_report.json
+2026-01-21 20:27:26 | INFO     | pipeline:track_experiment:296 - ============================================================
+2026-01-21 20:27:26 | INFO     | pipeline:track_experiment:297 - STEP 6: EXPERIMENT TRACKING
+2026-01-21 20:27:26 | INFO     | pipeline:track_experiment:298 - ============================================================
+2026-01-21 20:27:26 | INFO     | experiment_tracker:_setup_mlflow:64 - MLflow experiment 'iris_classification' initialized
+2026-01-21 20:27:26 | INFO     | experiment_tracker:start_run:84 - Started MLflow run: run_20260121_202724 (ID: 3679574027d2438aa2570da9f3e1c99e)
+2026-01-21 20:27:26 | INFO     | experiment_tracker:log_params:112 - Logged 10 parameters
+2026-01-21 20:27:26 | INFO     | experiment_tracker:log_metrics:129 - Logged 5 metrics
+2026-01-21 20:27:29 | INFO     | experiment_tracker:log_model:154 - Logged model: model_random_forest
+2026-01-21 20:27:29 | INFO     | experiment_tracker:log_artifact:141 - Logged artifact: experiments/plots/20260121_202724/evaluation_report.json
+2026-01-21 20:27:29 | INFO     | experiment_tracker:end_run:94 - Ended MLflow run with status: FINISHED
+2026-01-21 20:27:29 | INFO     | pipeline:track_experiment:342 - Experiment tracking completed
+2026-01-21 20:27:29 | INFO     | pipeline:register_model:351 - ============================================================
+2026-01-21 20:27:29 | INFO     | pipeline:register_model:352 - STEP 7: MODEL REGISTRATION
+2026-01-21 20:27:29 | INFO     | pipeline:register_model:353 - ============================================================
+2026-01-21 20:27:29 | INFO     | registry:register_model:143 - Registered model iris_random_forest version 1.0.0
+2026-01-21 20:27:29 | INFO     | registry:promote_to_staging:172 - Promoted iris_random_forest v1.0.0 to staging
+2026-01-21 20:27:29 | INFO     | pipeline:register_model:381 - Model promoted to staging (meets threshold)
+2026-01-21 20:27:29 | INFO     | pipeline:run:414 - ************************************************************
+2026-01-21 20:27:29 | INFO     | pipeline:run:415 - PIPELINE COMPLETED SUCCESSFULLY
+2026-01-21 20:27:29 | INFO     | pipeline:run:416 - ************************************************************

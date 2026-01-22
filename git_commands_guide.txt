@@ -1,0 +1,182 @@
+================================================================================
+                    GIT COMMANDS GUIDE FOR BEGINNERS
+================================================================================
+
+================================================================================
+STEP 1: INITIAL SETUP (One-time)
+================================================================================
+
+git config --global user.name "Your Name"
+    → Sets your name for all commits (do this once on your computer)
+
+git config --global user.email "your.email@example.com"
+    → Sets your email for all commits (use the same email as your GitHub account)
+
+================================================================================
+STEP 2: GET THE REPOSITORY TO YOUR COMPUTER
+================================================================================
+
+git clone <repository-url>
+    → Downloads the entire repository to your computer
+    → Example: git clone https://github.com/teamlead/project-name.git
+    → This creates a folder with all the project files
+
+cd <project-folder>
+    → Move into the project folder after cloning
+
+================================================================================
+STEP 3: DAILY WORKFLOW - BEFORE YOU START WORKING
+================================================================================
+
+git pull
+    → Downloads the latest changes from the remote repository
+    → ALWAYS do this before starting new work to avoid conflicts
+
+git status
+    → Shows which files you've modified, added, or deleted
+    → Use this frequently to see what's happening
+
+git branch
+    → Shows all local branches and highlights your current branch
+
+================================================================================
+STEP 4: WORKING WITH BRANCHES (RECOMMENDED WORKFLOW)
+================================================================================
+
+git checkout -b feature/your-feature-name
+    → Creates a NEW branch and switches to it
+    → Always create a new branch for your work (don't work on main/master)
+    → Example: git checkout -b feature/add-login-page
+
+git checkout main
+    → Switches back to the main branch
+
+git checkout <branch-name>
+    → Switches to an existing branch
+
+================================================================================
+STEP 5: SAVING YOUR CHANGES
+================================================================================
+
+git add <filename>
+    → Stages a specific file for commit
+    → Example: git add index.html
+
+git add .
+    → Stages ALL changed files for commit
+
+git commit -m "Your message describing what you changed"
+    → Saves your staged changes with a description
+    → Example: git commit -m "Added login button to homepage"
+    → Write clear, meaningful messages!
+
+================================================================================
+STEP 6: SHARING YOUR WORK
+================================================================================
+
+git push
+    → Uploads your commits to the remote repository
+    → If it's a new branch, use: git push -u origin <branch-name>
+    → Example: git push -u origin feature/add-login-page
+
+git push origin <branch-name>
+    → Pushes a specific branch to the remote
+
+================================================================================
+STEP 7: GETTING UPDATES FROM OTHERS
+================================================================================
+
+git fetch
+    → Downloads changes from remote but doesn't merge them
+    → Safe way to see what others have pushed
+
+git pull
+    → Downloads AND merges changes from the remote branch
+    → Same as: git fetch + git merge
+
+git pull origin main
+    → Gets latest changes from the main branch
+
+================================================================================
+STEP 8: VIEWING HISTORY AND CHANGES
+================================================================================
+
+git log
+    → Shows commit history (press 'q' to exit)
+
+git log --oneline
+    → Shows compact commit history (one line per commit)
+
+git diff
+    → Shows changes you made that are NOT yet staged
+
+git diff --staged
+    → Shows changes that ARE staged (ready to commit)
+
+================================================================================
+STEP 9: UNDOING MISTAKES
+================================================================================
+
+git checkout -- <filename>
+    → Discards changes in a file (restores to last commit)
+    → WARNING: This cannot be undone!
+
+git reset HEAD <filename>
+    → Unstages a file (opposite of git add)
+
+git reset --soft HEAD~1
+    → Undoes the last commit but keeps changes staged
+
+================================================================================
+STEP 10: MERGING (Usually done via Pull Request on GitHub)
+================================================================================
+
+git merge <branch-name>
+    → Merges another branch into your current branch
+    → Example: git merge feature/login (while on main branch)
+
+================================================================================
+COMMON WORKFLOW EXAMPLE
+================================================================================
+
+# Morning - Start your day
+git checkout main              # Go to main branch
+git pull                       # Get latest changes
+
+# Create a branch for your task
+git checkout -b feature/user-profile
+
+# ... do your coding work ...
+
+# Save your work
+git status                     # See what changed
+git add .                      # Stage all changes
+git commit -m "Added user profile page"
+
+# Share your work
+git push -u origin feature/user-profile
+
+# Then go to GitHub and create a "Pull Request" for your team to review
+
+================================================================================
+HELPFUL TIPS
+================================================================================
+
+1. ALWAYS pull before you start working
+2. ALWAYS work on a branch, not directly on main/master
+3. Commit often with clear messages
+4. Push your work at the end of the day (backup!)
+5. If confused, use "git status" - it gives helpful hints
+
+================================================================================
+GETTING HELP
+================================================================================
+
+git --help
+    → Shows general help
+
+git <command> --help
+    → Shows help for a specific command
+    → Example: git commit --help
+
+================================================================================

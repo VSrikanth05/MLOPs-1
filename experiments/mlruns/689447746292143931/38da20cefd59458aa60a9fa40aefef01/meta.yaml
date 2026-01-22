@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/pudurlakshmivenkateswarlu/codes/MLOPS/iris_mlops_project/experiments/mlruns/689447746292143931/38da20cefd59458aa60a9fa40aefef01/artifacts
+end_time: 1769007950516
+entry_point_name: ''
+experiment_id: '689447746292143931'
+lifecycle_stage: active
+run_id: 38da20cefd59458aa60a9fa40aefef01
+run_name: run_20260121_203547
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1769007948033
+status: 3
+tags: []
+user_id: pudurlakshmivenkateswarlu

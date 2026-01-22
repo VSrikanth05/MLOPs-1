@@ -1,0 +1,64 @@
+2026-01-21 22:02:13 | INFO     | logger:setup_logger:45 - Logger initialized. Log file: logs/pipeline_20260121_220213.log
+2026-01-21 22:02:13 | INFO     | pipeline:setup_logger:61 - Pipeline logger initialized
+2026-01-21 22:02:13 | INFO     | pipeline:run:399 - ************************************************************
+2026-01-21 22:02:13 | INFO     | pipeline:run:400 - STARTING ML PIPELINE
+2026-01-21 22:02:13 | INFO     | pipeline:run:401 - Run ID: 20260121_220213
+2026-01-21 22:02:13 | INFO     | pipeline:run:402 - ************************************************************
+2026-01-21 22:02:13 | INFO     | pipeline:load_data:70 - ============================================================
+2026-01-21 22:02:13 | INFO     | pipeline:load_data:71 - STEP 1: DATA LOADING
+2026-01-21 22:02:13 | INFO     | pipeline:load_data:72 - ============================================================
+2026-01-21 22:02:13 | INFO     | data_loader:load_from_csv:74 - Loading data from data/raw/iris.csv...
+2026-01-21 22:02:13 | INFO     | data_loader:load_from_csv:77 - Loaded 150 samples with 5 columns
+2026-01-21 22:02:13 | WARNING  | data_loader:validate_data:171 - Data validation issues: ['Found 1 duplicate rows']
+2026-01-21 22:02:13 | WARNING  | pipeline:load_data:80 - Data validation issues: ['Found 1 duplicate rows']
+2026-01-21 22:02:13 | INFO     | data_loader:save_raw_data:110 - Raw data saved to data/raw/iris.csv
+2026-01-21 22:02:13 | INFO     | pipeline:preprocess_data:104 - ============================================================
+2026-01-21 22:02:13 | INFO     | pipeline:preprocess_data:105 - STEP 2: DATA PREPROCESSING
+2026-01-21 22:02:13 | INFO     | pipeline:preprocess_data:106 - ============================================================
+2026-01-21 22:02:13 | INFO     | preprocessor:clean_data:55 - Cleaning data...
+2026-01-21 22:02:13 | INFO     | preprocessor:clean_data:63 - Removed 1 duplicate rows
+2026-01-21 22:02:13 | INFO     | preprocessor:clean_data:81 - Data cleaned. Shape: (149, 5)
+2026-01-21 22:02:13 | INFO     | preprocessor:encode_target:94 - Encoding target column: species
+2026-01-21 22:02:13 | INFO     | preprocessor:encode_target:106 - Target encoding mapping: {0: 'setosa', 1: 'versicolor', 2: 'virginica'}
+2026-01-21 22:02:13 | INFO     | preprocessor:split_data:136 - Splitting data with test_size=0.2, val_size=0.1
+2026-01-21 22:02:13 | INFO     | preprocessor:split_data:165 - Split sizes - Train: 104, Val: 15, Test: 30
+2026-01-21 22:02:13 | INFO     | preprocessor:save_artifacts:215 - Preprocessing artifacts saved to data/processed/artifacts
+2026-01-21 22:02:13 | INFO     | pipeline:engineer_features:139 - ============================================================
+2026-01-21 22:02:13 | INFO     | pipeline:engineer_features:140 - STEP 3: FEATURE ENGINEERING
+2026-01-21 22:02:13 | INFO     | pipeline:engineer_features:141 - ============================================================
+2026-01-21 22:02:13 | INFO     | feature_engineer:fit:77 - Fitting feature engineering pipeline...
+2026-01-21 22:02:13 | INFO     | feature_engineer:fit:82 - Applying standard scaling...
+2026-01-21 22:02:13 | INFO     | feature_engineer:fit:88 - Creating polynomial features (degree=2)...
+2026-01-21 22:02:13 | INFO     | feature_engineer:fit:98 - Created 14 features
+2026-01-21 22:02:13 | INFO     | feature_engineer:fit:103 - Selecting top 10 features...
+2026-01-21 22:02:13 | INFO     | feature_engineer:fit:113 - Selected features: ['sepal_length_cm', 'sepal_width_cm', 'petal_length_cm', 'petal_width_cm', 'sepal_length_cm petal_length_cm', 'sepal_length_cm petal_width_cm', 'sepal_width_cm petal_width_cm', 'petal_length_cm^2', 'petal_length_cm petal_width_cm', 'petal_width_cm^2']
+2026-01-21 22:02:13 | INFO     | feature_engineer:fit:120 - Feature engineering fit complete. Final feature count: 10
+2026-01-21 22:02:13 | INFO     | feature_engineer:save_artifacts:230 - Feature engineering artifacts saved to data/features/artifacts
+2026-01-21 22:02:13 | INFO     | pipeline:train_model:189 - ============================================================
+2026-01-21 22:02:13 | INFO     | pipeline:train_model:190 - STEP 4: MODEL TRAINING
+2026-01-21 22:02:13 | INFO     | pipeline:train_model:191 - ============================================================
+2026-01-21 22:02:13 | INFO     | trainer:_create_model:63 - Created random_forest model with params: {'n_estimators': 100, 'max_depth': 10, 'min_samples_split': 2, 'min_samples_leaf': 1, 'random_state': 42, 'n_jobs': -1}
+2026-01-21 22:02:13 | INFO     | trainer:train:86 - Training random_forest on 104 samples...
+2026-01-21 22:02:13 | INFO     | trainer:train:90 - Running 5-fold cross-validation...
+2026-01-21 22:02:14 | INFO     | trainer:train:96 - CV Scores: [1.0, 0.9523809523809523, 0.9047619047619048, 1.0, 0.95]
+2026-01-21 22:02:14 | INFO     | trainer:train:97 - CV Mean: 0.9614 (+/- 0.0715)
+2026-01-21 22:02:14 | INFO     | trainer:train:104 - Training accuracy: 1.0000
+2026-01-21 22:02:14 | INFO     | trainer:train:110 - Validation accuracy: 0.8667
+2026-01-21 22:02:15 | INFO     | trainer:save_model:263 - Model saved to models/trained/model_20260121_220213.joblib
+2026-01-21 22:02:15 | INFO     | pipeline:evaluate_model:244 - ============================================================
+2026-01-21 22:02:15 | INFO     | pipeline:evaluate_model:245 - STEP 5: MODEL EVALUATION
+2026-01-21 22:02:15 | INFO     | pipeline:evaluate_model:246 - ============================================================
+2026-01-21 22:02:15 | INFO     | evaluator:evaluate:75 - Evaluating model performance...
+2026-01-21 22:02:15 | INFO     | evaluator:evaluate:82 - Accuracy: 0.9333
+2026-01-21 22:02:15 | INFO     | evaluator:evaluate:87 - Precision: 0.9333
+2026-01-21 22:02:15 | INFO     | evaluator:evaluate:92 - Recall: 0.9333
+2026-01-21 22:02:15 | INFO     | evaluator:evaluate:97 - F1 Score: 0.9333
+2026-01-21 22:02:15 | INFO     | evaluator:evaluate:130 - ROC AUC: 0.9900
+2026-01-21 22:02:18 | INFO     | evaluator:plot_confusion_matrix:174 - Confusion matrix plot saved to experiments/plots/20260121_220213/confusion_matrix.png
+2026-01-21 22:02:19 | INFO     | evaluator:plot_feature_importance:220 - Feature importance plot saved to experiments/plots/20260121_220213/feature_importance.png
+2026-01-21 22:02:19 | INFO     | evaluator:plot_metrics_comparison:270 - Metrics comparison plot saved to experiments/plots/20260121_220213/metrics_comparison.png
+2026-01-21 22:02:19 | INFO     | evaluator:generate_report:307 - Evaluation report saved to experiments/plots/20260121_220213/evaluation_report.json
+2026-01-21 22:02:19 | INFO     | pipeline:track_experiment:296 - ============================================================
+2026-01-21 22:02:19 | INFO     | pipeline:track_experiment:297 - STEP 6: EXPERIMENT TRACKING
+2026-01-21 22:02:19 | INFO     | pipeline:track_experiment:298 - ============================================================
+2026-01-21 22:02:19 | ERROR    | pipeline:run:422 - Pipeline failed: file://C:\Users\vallu\MLOPs\iris_mlops_project\iris_mlops_project\experiments\mlruns is not a valid remote uri. For remote access on windows, please consider using a different scheme such as SMB (e.g. smb://<hostname>/<path>).
